@@ -1,4 +1,4 @@
-import type { Budget, DepartmentKey, District, Scenario } from './types'
+import type { Budget, DepartmentKey, District, Scenario } from './types.js'
 
 export const departments: { id: DepartmentKey; label: string; icon: string; description: string; color: string }[] = [
   { id: 'education', label: 'Education', icon: '▦', description: 'Schools, libraries, youth programs', color: 'var(--amber)' },

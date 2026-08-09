@@ -1,4 +1,4 @@
-import { departments, districts } from '../src/game/data'
+import { departments, districts } from '../src/game/data.js'
 
 export interface HelperScenarioContext {
   title: string

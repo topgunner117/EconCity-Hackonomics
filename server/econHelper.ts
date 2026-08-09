@@ -1,4 +1,4 @@
-import { buildHelperPrompt, type HelperGameContext } from './helperPrompt'
+import { buildHelperPrompt, type HelperGameContext } from './helperPrompt.js'
 
 export interface HelperMessage {
   role: 'user' | 'assistant'

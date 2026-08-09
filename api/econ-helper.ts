@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
-import { createHelperReply, HelperApiError } from '../server/econHelper'
+import { createHelperReply, HelperApiError } from '../server/econHelper.js'
 
 interface ApiRequest extends IncomingMessage {
   body?: unknown
