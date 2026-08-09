@@ -74,7 +74,7 @@ export async function createHelperReply(input: unknown) {
     const data = await response.json() as { choices?: Array<{ message?: { content?: string } }> }
     const content = data.choices?.[0]?.message?.content?.trim()
     if (!content) throw new HelperApiError(502, 'The helper returned an empty response. Try rephrasing the question.')
-    return { message: content.slice(0, 4000) }
+    return { message: content.replace(/\s*\u2014\s*/g, ', ').replace(/\s*\u2013\s*/g, '-').slice(0, 4000) }
   } catch (error) {
     if (error instanceof HelperApiError) throw error
     if (error instanceof Error && error.name === 'AbortError') throw new HelperApiError(504, 'The helper took too long to answer. Try a shorter question.')

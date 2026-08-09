@@ -6,7 +6,7 @@ The game teaches financial literacy by asking players to investigate evidence, m
 
 ## Judge showcase
 
-EconCity includes a purpose-built manual presentation mode for a silent screen recording.
+EconCity includes a purpose-built playable presentation mode for a silent or narrated screen recording.
 
 Open the showcase locally:
 
@@ -16,14 +16,16 @@ http://localhost:5173/?showcase=1
 
 The showcase includes:
 
-- Seven manually controlled feature chapters
+- Seven manually controlled, interactive feature chapters
 - Scroll, arrow-key, restart, fullscreen, and direct chapter controls
-- Automatic camera movement across live pixel-art districts
-- Understanding modes and interactive economic vocabulary
-- Budget allocation and hidden-outcome policy decisions
-- Unexpected events that interact with earlier choices
-- The EconEducation Helper
-- A final technology and judging-criteria frame
+- Clickable districts that change the live pixel-art city
+- Understanding modes that change language and economic vocabulary
+- Adjustable department budgets and selectable bridge policies
+- A commit-and-reveal decision flow with immediate effects
+- A storm event whose outcome changes based on the earlier policy
+- A live, game-aware EconEducation Helper
+- Five civic quests with visible completion progress
+- A final technology, achievement, and judging-criteria frame
 
 For the cleanest recording, use a 1920 by 1080 browser window, enter fullscreen, and move through the chapters at the pace that matches your recording.
 

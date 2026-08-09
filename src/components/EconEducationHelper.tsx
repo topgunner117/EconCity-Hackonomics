@@ -3,6 +3,7 @@ import { BookOpenText, GraduationCap, LoaderCircle, Minimize2, Send } from 'luci
 import { districts, scenarios } from '../game/data'
 import { annualBudgetForMode, budgetRemaining } from '../game/engine'
 import type { GameState, Scenario } from '../game/types'
+import { HelperMessageText } from './HelperMessageText'
 
 interface ChatMessage {
   role: 'user' | 'assistant'
@@ -44,6 +45,7 @@ export function EconEducationHelper({ state, scenario }: { state: GameState; sce
     councilPriority: state.councilPriority,
     previousDecisions: decisionTitles(state.choices),
     previousEvents: state.eventHistory.map(event => event.title),
+    revealedOutcome: ['outcome', 'lesson', 'newspaper'].includes(state.phase) ? state.currentResult?.summary ?? null : null,
     scenario: {
       title: scenario.title,
       briefing: scenario.briefing,
@@ -106,7 +108,7 @@ export function EconEducationHelper({ state, scenario }: { state: GameState; sce
     </header>
     <div className="econ-helper__context"><BookOpenText size={15} /><span>Year {state.year} · {district?.name} · {state.phase}</span></div>
     <div className="econ-helper__messages" aria-live="polite">
-      {messages.map((message, index) => <div key={`${message.role}-${index}`} className={`econ-helper__message econ-helper__message--${message.role}`}><span>{message.role === 'assistant' ? 'Helper' : 'You'}</span><p>{message.content}</p></div>)}
+      {messages.map((message, index) => <div key={`${message.role}-${index}`} className={`econ-helper__message econ-helper__message--${message.role}`}><span>{message.role === 'assistant' ? 'Helper' : 'You'}</span><HelperMessageText content={message.content} /></div>)}
       {loading && <div className="econ-helper__thinking"><LoaderCircle size={16} /> Connecting the evidence...</div>}
       <div ref={messageEndRef} />
     </div>
