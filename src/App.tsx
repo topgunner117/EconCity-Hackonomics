@@ -2,10 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRight, BookOpen, Building2, ChevronRight, CircleHelp, Landmark, Lightbulb, LockKeyhole,
   BarChart3, BriefcaseBusiness, Eye, GraduationCap, House, Leaf, RotateCcw, Settings2, Sparkles,
-  Users, Volume2, VolumeX, WalletCards, X,
+  Route, Users, Volume2, VolumeX, WalletCards, X,
 } from 'lucide-react'
 import { EconomicText, glossarySize } from './components/EconomicText'
 import { EconEducationHelper } from './components/EconEducationHelper'
+import { GameTutorial } from './components/GameTutorial'
 import { PixelCity } from './components/PixelCity'
 import { departments, districts, scenarios } from './game/data'
 import { annualBudgetForMode, budgetRemaining, budgetTotal, initialState, legacyTitle, metricLabel, resolveTurn, updateBudget } from './game/engine'
@@ -49,7 +50,7 @@ function indicatorValue(key: keyof EconomicIndicators, value: number) {
   return `${Math.round(value)}`
 }
 
-function MetricRail({ state, onHome }: { state: GameState; onHome: () => void }) {
+function MetricRail({ state, onHome, onTutorial }: { state: GameState; onHome: () => void; onTutorial?: () => void }) {
   const metricIcons: Record<MetricKey, string> = { treasury: '▣', trust: '●', opportunity: '↗', wellbeing: '✚', sustainability: '♧' }
   return <header className={`metric-rail ${state.phase === 'outcome' ? 'metric-rail--outcome' : ''}`}>
     <button className="brand-lockup" type="button" aria-label="Return home and choose difficulty" title="Return home" onClick={onHome}><Building2 size={22} aria-hidden="true" /><span>ECONCITY</span></button>
@@ -61,6 +62,7 @@ function MetricRail({ state, onHome }: { state: GameState; onHome: () => void })
       </div>)}
     </div>
     <div className="rail-actions">
+      {onTutorial && <button className="icon-button" aria-label="Start animated tutorial" title="Start animated tutorial" onClick={onTutorial}><Route size={19} /></button>}
       <button className="icon-button" aria-label={state.muted ? 'Turn sound on' : 'Mute sound'} onClick={() => window.dispatchEvent(new Event('econcity:mute'))}>{state.muted ? <VolumeX size={18} /> : <Volume2 size={18} />}</button>
       <button className="icon-button" aria-label="Open guide" onClick={() => window.dispatchEvent(new Event('econcity:guide'))}><CircleHelp size={19} /></button>
     </div>
@@ -203,14 +205,15 @@ function LegacyPanel({ state, restart }: { state: GameState; restart: () => void
   return <section className="legacy-panel" aria-labelledby="legacy-title"><div className="legacy-seal"><Landmark size={46} /></div><span className="section-kicker">YOUR EIGHT-YEAR LEGACY</span><h1 id="legacy-title">{legacyTitle(state.metrics)}</h1><p>EconCity is not a score to perfect. It is a record of priorities, trade-offs, and people affected over time.</p><div className="legacy-metrics">{metricOrder.map(metric => <div key={metric}><span>{modeMetricLabel(metric, state.mode)}</span><strong>{metric === 'treasury' ? money(state.metrics[metric] / 2) : `${state.metrics[metric]}%`}</strong><i><b style={{ width: `${state.metrics[metric]}%` }} /></i></div>)}</div><div className="legacy-actions"><button className="secondary-button" onClick={restart}><RotateCcw size={17} /> Start a new term</button><button className="primary-button" onClick={() => window.print()}>Save your legacy report</button></div></section>
 }
 
-function Welcome({ mode, onMode, onStart }: { mode: UnderstandingMode | null; onMode: (mode: UnderstandingMode) => void; onStart: (demo: boolean) => void }) {
+function Welcome({ mode, onMode, onStart }: { mode: UnderstandingMode | null; onMode: (mode: UnderstandingMode) => void; onStart: (demo: boolean, tutorial?: boolean) => void }) {
   return <main className="welcome-screen"><div className="welcome-city" aria-hidden="true"><div className="welcome-sun" /><div className="welcome-skyline" /><div className="welcome-road" /><div className="welcome-park" /></div><section className="welcome-copy"><div className="welcome-mark"><Building2 size={29} /><span>ECONCITY</span></div><h1>The city remembers what you decide.</h1><p>A living economics game where budgets, policy, outside events, and earlier decisions combine across a changing city.</p>
     <section className="understanding-picker" aria-labelledby="understanding-title"><div className="understanding-heading"><div><span className="section-kicker">FIRST, CHOOSE YOUR LENS</span><h2 id="understanding-title">How should EconCity teach you?</h2></div><span>{glossarySize} terms explain themselves on hover</span></div><div className="mode-options">{modes.map(option => { const Icon = option.icon; const selected = mode === option.id; return <button key={option.id} className={selected ? 'is-selected' : ''} aria-pressed={selected} onClick={() => onMode(option.id)}><Icon size={22} /><span><strong>{option.name}</strong><small>{option.level}</small><em>{option.description}</em><b>{option.detail}</b></span>{selected && <span className="mode-check">Selected</span>}</button> })}</div></section>
-    <div className="welcome-actions"><button className="primary-button" disabled={!mode} onClick={() => onStart(true)}>Play the 3-year judge demo <ArrowRight size={18} /></button><button className="secondary-button" disabled={!mode} onClick={() => onStart(false)}>Begin the full eight-year term</button><a className="secondary-button" href="/?showcase=1"><Sparkles size={18} /> Watch the 90-second showcase</a></div><div className="welcome-principles"><span><WalletCards size={18} /> Make a budget</span><span><Lightbulb size={18} /> Weigh evidence</span><span><Building2 size={18} /> Watch the city change</span></div></section></main>
+    <div className="welcome-actions"><button className="primary-button" disabled={!mode} onClick={() => onStart(true)}>Play the 3-year judge demo <ArrowRight size={18} /></button><button className="secondary-button" disabled={!mode} onClick={() => onStart(false)}>Begin the full eight-year term</button><button className="secondary-button" disabled={!mode} onClick={() => onStart(true, true)}><Route size={18} /> Start with animated tutorial</button><a className="secondary-button" href="/?showcase=1"><Sparkles size={18} /> Open the presentation</a></div><div className="welcome-principles"><span><WalletCards size={18} /> Make a budget</span><span><Lightbulb size={18} /> Weigh evidence</span><span><Building2 size={18} /> Watch the city change</span></div></section></main>
 }
 
 export default function App() {
   const [state, setState] = useState<GameState>(() => initialState())
+  const [showTutorial, setShowTutorial] = useState(false)
   const scenario = useMemo(() => currentScenario(state), [state])
   useEffect(() => {
     const saved = localStorage.getItem(SAVE_KEY)
@@ -238,9 +241,9 @@ export default function App() {
   }, [])
 
   const chooseMode = (mode: UnderstandingMode) => { localStorage.setItem(PREF_KEY, mode); setState(current => ({ ...current, mode, councilPriority: mode === 'complex' ? current.councilPriority : null })) }
-  const start = (demo: boolean) => { const next = initialState(); next.mode = state.mode ?? 'standard'; next.maxYears = demo ? 3 : scenarios.length; next.phase = 'explore'; window.scrollTo({ top: 0, behavior: 'auto' }); setState(next) }
-  const restart = () => { localStorage.removeItem(SAVE_KEY); const next = initialState(); next.mode = state.mode; setState(next) }
-  const returnHome = () => { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(PREF_KEY); window.scrollTo({ top: 0, behavior: 'auto' }); setState(initialState()) }
+  const start = (demo: boolean, tutorial = false) => { const next = initialState(); next.mode = state.mode ?? 'standard'; next.maxYears = demo ? 3 : scenarios.length; next.phase = 'explore'; window.scrollTo({ top: 0, behavior: 'auto' }); setState(next); setShowTutorial(tutorial) }
+  const restart = () => { localStorage.removeItem(SAVE_KEY); const next = initialState(); next.mode = state.mode; setShowTutorial(false); setState(next) }
+  const returnHome = () => { localStorage.removeItem(SAVE_KEY); localStorage.removeItem(PREF_KEY); window.scrollTo({ top: 0, behavior: 'auto' }); setShowTutorial(false); setState(initialState()) }
   const commit = () => {
     const choice = scenario.choices.find(item => item.id === state.selectedChoiceId)
     if (!choice) return
@@ -254,7 +257,7 @@ export default function App() {
 
   return <div className="app-shell">
     <a className="skip-link" href="#workbench">Skip to the decision area</a>
-    <MetricRail state={state} onHome={returnHome} />
+    <MetricRail state={state} onHome={returnHome} onTutorial={() => setShowTutorial(true)} />
     <AdvancedIndicatorStrip state={state} />
     <main>
       <DistrictStrip state={state} onSelect={id => setState({ ...state, selectedDistrict: id })} />
@@ -272,6 +275,7 @@ export default function App() {
     </main>
     <button className="settings-pill" onClick={() => setState({ ...state, showGuide: true })}><Settings2 size={17} /> Game guide</button>
     <EconEducationHelper state={state} scenario={scenario} />
-    {state.showGuide && <div className="guide-backdrop" role="presentation"><section className="guide-sheet" role="dialog" aria-modal="true" aria-labelledby="guide-title"><button className="icon-button guide-close" aria-label="Close guide" onClick={() => setState({ ...state, showGuide: false })}><X size={18} /></button><span className="section-kicker">HOW ECONCITY WORKS</span><h2 id="guide-title">Learn from the city, not a predicted score.</h2><ol><li>Visit districts and gather evidence.</li><li>Fund six departments within a fixed annual budget.</li><li>Choose a policy without seeing projected outcomes.</li><li>Record what you expect, then watch consequences unfold.</li><li>Use the revealed lesson to make a sharper next decision.</li></ol><div className="guide-mode"><strong>Understanding mode</strong><div>{modes.map(mode => <button key={mode.id} className={state.mode === mode.id ? 'is-selected' : ''} onClick={() => chooseMode(mode.id)}>{mode.name.replace(' understanding', '')}</button>)}</div><small>Changing mode immediately changes budget pressure, language, variables, and event complexity.</small></div><label className="settings-check"><input type="checkbox" checked={state.reducedMotion} onChange={event => setState({ ...state, reducedMotion: event.target.checked })} /> Reduce city motion</label></section></div>}
+    <GameTutorial open={showTutorial} onClose={() => setShowTutorial(false)} reducedMotion={state.reducedMotion} />
+    {state.showGuide && <div className="guide-backdrop" role="presentation"><section className="guide-sheet" role="dialog" aria-modal="true" aria-labelledby="guide-title"><button className="icon-button guide-close" aria-label="Close guide" onClick={() => setState({ ...state, showGuide: false })}><X size={18} /></button><span className="section-kicker">HOW ECONCITY WORKS</span><h2 id="guide-title">Learn from the city, not a predicted score.</h2><ol><li>Visit districts and gather evidence.</li><li>Fund six departments within a fixed annual budget.</li><li>Choose a policy without seeing projected outcomes.</li><li>Record what you expect, then watch consequences unfold.</li><li>Use the revealed lesson to make a sharper next decision.</li></ol><div className="guide-mode"><strong>Understanding mode</strong><div>{modes.map(mode => <button key={mode.id} className={state.mode === mode.id ? 'is-selected' : ''} onClick={() => chooseMode(mode.id)}>{mode.name.replace(' understanding', '')}</button>)}</div><small>Changing mode immediately changes budget pressure, language, variables, and event complexity.</small></div><button className="primary-button guide-tutorial-button" onClick={() => { setState({ ...state, showGuide: false }); setShowTutorial(true) }}><Route size={18} /> Start animated tutorial</button><label className="settings-check"><input type="checkbox" checked={state.reducedMotion} onChange={event => setState({ ...state, reducedMotion: event.target.checked })} /> Reduce city motion</label></section></div>}
   </div>
 }

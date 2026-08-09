@@ -337,6 +337,7 @@ main { max-width: 1560px; margin: 0 auto; }
 .guide-mode button { padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--bg); color: var(--ink); font-weight: 700; }
 .guide-mode button.is-selected { border-color: var(--cobalt); background: oklch(.94 .04 226); color: var(--cobalt-dark); }
 .guide-mode small { color: var(--muted); line-height: 1.35; }
+.guide-tutorial-button { margin-top: var(--space-4); }
 
 @media (max-width: 900px) {
   .mode-options, .council-voices { grid-template-columns: 1fr; }

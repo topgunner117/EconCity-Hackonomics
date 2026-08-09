@@ -55,7 +55,7 @@ function EconomicTerm({ children, mode }: { children: string; mode: Understandin
   const show = (event: MouseEvent<HTMLSpanElement> | FocusEvent<HTMLSpanElement> | PointerEvent<HTMLSpanElement>) => open(event.currentTarget)
 
   return <>
-    <span className="economic-term" tabIndex={0} aria-describedby={position ? id : undefined} onMouseEnter={show} onMouseOver={show} onPointerEnter={show} onMouseLeave={() => setPosition(null)} onPointerLeave={() => setPosition(null)} onFocus={show} onBlur={() => setPosition(null)} onClick={event => position ? setPosition(null) : open(event.currentTarget)} onKeyDown={event => { if (event.key === 'Escape') setPosition(null) }}>{children}</span>
+    <span className="economic-term" tabIndex={0} aria-describedby={position ? id : undefined} onMouseEnter={show} onMouseOver={show} onPointerEnter={show} onMouseLeave={() => setPosition(null)} onPointerLeave={() => setPosition(null)} onFocus={show} onBlur={() => setPosition(null)} onClick={event => open(event.currentTarget)} onKeyDown={event => { if (event.key === 'Escape') setPosition(null) }}>{children}</span>
     {position && createPortal(<span id={id} role="tooltip" className="economic-tooltip" style={position}><strong>{children}</strong><span>{copy}</span><small>Hover or focus any dotted term to learn it.</small></span>, document.body)}
   </>
 }

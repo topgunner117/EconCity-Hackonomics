@@ -6,7 +6,7 @@ The game teaches financial literacy by asking players to investigate evidence, m
 
 ## Judge showcase
 
-EconCity includes a purpose-built 90-second presentation mode for a silent screen recording.
+EconCity includes a purpose-built manual presentation mode for a silent screen recording.
 
 Open the showcase locally:
 
@@ -16,17 +16,16 @@ http://localhost:5173/?showcase=1
 
 The showcase includes:
 
-- A timed seven-chapter presentation
-- Play, pause, restart, fullscreen, and chapter controls
+- Seven manually controlled feature chapters
+- Scroll, arrow-key, restart, fullscreen, and direct chapter controls
 - Automatic camera movement across live pixel-art districts
 - Understanding modes and interactive economic vocabulary
 - Budget allocation and hidden-outcome policy decisions
 - Unexpected events that interact with earlier choices
-- The Memory comparison system
 - The EconEducation Helper
 - A final technology and judging-criteria frame
 
-For the cleanest recording, use a 1920 by 1080 browser window, enter fullscreen, disable system audio, and press Play showcase.
+For the cleanest recording, use a 1920 by 1080 browser window, enter fullscreen, and move through the chapters at the pace that matches your recording.
 
 ## Why EconCity matters
 
@@ -43,6 +42,10 @@ Six districts have distinct architecture, residents, transportation, businesses,
 ### Eight-year connected campaign
 
 Decisions persist across the campaign. A transportation project may soften a later fuel shock. A bridge design may determine storm damage years afterward. Borrowing can protect services now while creating future debt payments.
+
+### Animated game tutorial
+
+A five-step spotlight tour introduces city indicators, district investigation, visible city feedback, the decision workbench, and the EconEducation Helper. Players can start with the tutorial from the landing page or replay it from the game guide and top navigation.
 
 ### Three understanding modes
 
@@ -160,7 +163,8 @@ src/App.tsx                         Main campaign interface
 src/components/PixelCity.tsx        Canvas city renderer
 src/components/EconomicText.tsx     Accessible economic glossary
 src/components/EconEducationHelper.tsx
-src/components/ShowcaseDemo.tsx     90-second judge presentation
+src/components/ShowcaseDemo.tsx     Manual judge presentation
+src/components/GameTutorial.tsx     Animated game tutorial
 src/game/data.ts                    Districts, scenarios, and policies
 src/game/engine.ts                  Budget and consequence engine
 src/game/events.ts                  Connected unexpected events
