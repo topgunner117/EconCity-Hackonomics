@@ -35,29 +35,12 @@ export const FinaleScene = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: colors.ink, color: colors.white, fontFamily: fonts.ui}}>
-      <AbsoluteFill style={{scale: interpolate(frame, [0, 330], [1.02, 1.13], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}><PixelSkyline /></AbsoluteFill>
-      <AbsoluteFill style={{background: `rgba(6,29,42,${frame < 218 ? .78 : .84})`}} />
-      <div style={{position: 'absolute', left: 84, top: 66, opacity: appear(frame, 2, 8) * disappear(frame, 48, 8)}}><Brand /></div>
-      <div
-        style={{
-          position: 'absolute',
-          left: '50%',
-          top: '48%',
-          translate: '-50% -50%',
-          padding: '23px 34px',
-          background: colors.gold,
-          color: colors.ink,
-          fontFamily: fonts.pixel,
-          fontSize: 20,
-          boxShadow: `10px 10px 0 ${colors.ocean}`,
-          opacity: appear(frame, 5, 8) * disappear(frame, 46, 8),
-        }}
-      >
-        ECON-CITY-HACKONOMICS.VERCEL.APP
-      </div>
+      <AbsoluteFill style={{scale: interpolate(frame, [0, 450], [1.02, 1.13], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}><PixelSkyline /></AbsoluteFill>
+      <AbsoluteFill style={{background: 'rgba(6,29,42,.82)'}} />
+      <div style={{position: 'absolute', left: 84, top: 66, opacity: appear(frame, 2, 8) * disappear(frame, 168, 10)}}><Brand /></div>
       {topics.map((topic, index) => {
-        const reveal = appear(frame, 44 + index * 5, 7);
-        const clear = disappear(frame, 208, 9);
+        const reveal = appear(frame, 8 + index * 5, 7);
+        const clear = disappear(frame, 168, 10);
         return (
           <div
             key={topic.label}
@@ -84,12 +67,29 @@ export const FinaleScene = () => {
           </div>
         );
       })}
-      <div style={{position: 'absolute', left: 86, right: 86, top: 245, textAlign: 'center', opacity: appear(frame, 222, 10)}}>
+      <div style={{position: 'absolute', left: 86, right: 86, top: 245, textAlign: 'center', opacity: appear(frame, 190, 10) * disappear(frame, 302, 10)}}>
         <h1 style={{fontSize: 88, lineHeight: 1, letterSpacing: -4, margin: 0}}>
           Students do not just study a city budget. They run one.
         </h1>
-        <div style={{fontSize: 38, color: 'rgba(255,254,250,.84)', marginTop: 34, opacity: appear(frame, 242, 9)}}>
+        <div style={{fontSize: 38, color: 'rgba(255,254,250,.84)', marginTop: 34, opacity: appear(frame, 215, 9) * disappear(frame, 302, 10)}}>
           Explore the city, make the tradeoff, and discover what the choice changes.
+        </div>
+      </div>
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: '47%',
+          width: 1280,
+          translate: '-50% -50%',
+          textAlign: 'center',
+          opacity: appear(frame, 320, 12),
+        }}
+      >
+        <div style={{fontFamily: fonts.pixel, fontSize: 18, color: colors.gold}}>PLAY THE CITY</div>
+        <div style={{fontSize: 50, fontWeight: 700, marginTop: 30}}>Continue the story at</div>
+        <div style={{display: 'inline-block', marginTop: 28, padding: '25px 36px', background: colors.gold, color: colors.ink, fontFamily: fonts.pixel, fontSize: 21, boxShadow: `11px 11px 0 ${colors.ocean}`}}>
+          ECON-CITY-HACKONOMICS.VERCEL.APP
         </div>
       </div>
       <Grain />

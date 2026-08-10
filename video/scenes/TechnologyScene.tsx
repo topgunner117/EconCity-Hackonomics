@@ -34,7 +34,7 @@ export const TechnologyScene = () => {
         })}
       </div>
       <div style={{position: 'absolute', left: 80, right: 80, bottom: 74, display: 'flex', justifyContent: 'space-between', borderTop: `2px solid ${colors.line}`, paddingTop: 30, opacity: appear(frame, 92, 9), fontSize: 25, color: 'rgba(255,254,250,.78)'}}>
-        {['React 18', 'TypeScript', 'Canvas 2D', 'Vite', 'Vitest', 'Vercel Functions', 'DeepSeek V4 Flash'].map((item) => <span key={item}>{item}</span>)}
+        {['React 18', 'TypeScript', 'Canvas 2D', 'Vite', 'Vitest', 'Vercel Functions'].map((item) => <span key={item}>{item}</span>)}
       </div>
       <Grain />
     </FilmFrame>

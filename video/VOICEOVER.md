@@ -50,6 +50,14 @@ The budget engine, district model, decision memory, event system, and secure AI 
 
 EconCity turns a classroom, library, workshop, or home into a public-budget lab where people discuss tradeoffs instead of only reading about them.
 
-## 1:49 to 2:00
+## 1:49 to 1:55
 
-EconCity brings all of this into one browser. It teaches scarcity, debt, equity, resilience, public choice, and far more. Students do not just study a city budget. They run one.
+EconCity brings all of this into one browser. It teaches scarcity, debt, equity, resilience, public choice, and far more.
+
+## 1:55 to 2:00
+
+Students do not just study a city budget. They run one. Explore the city, make the tradeoff, and discover what the choice changes.
+
+## 2:00 to 2:04
+
+Try EconCity at the link on screen.

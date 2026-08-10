@@ -3,7 +3,7 @@ import {Easing, interpolate} from 'remotion';
 export const FPS = 30;
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
-export const DURATION = 3600;
+export const DURATION = 3720;
 export const TRANSITION = 8;
 
 export const colors = {

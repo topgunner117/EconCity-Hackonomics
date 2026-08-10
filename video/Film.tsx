@@ -16,19 +16,20 @@ import {LearnScene} from './scenes/LearnScene';
 import {RevealScene} from './scenes/RevealScene';
 import {TechnologyScene} from './scenes/TechnologyScene';
 import {TutorialScene} from './scenes/TutorialScene';
-import {FPS, TRANSITION} from './theme';
+import {DURATION, FPS, TRANSITION} from './theme';
 
 const timing = linearTiming({durationInFrames: TRANSITION});
 const starts = [142, 344, 636, 898, 1100, 1332, 1774, 2006, 2418, 2740, 3002, 3270];
-const clicks = [388, 490, 1372, 1408, 1518, 1546, 1844, 2460, 2556];
+const clicks = [386, 1372, 1408, 1518, 1546, 1844, 2460, 2556];
 
 const Soundtrack = () => (
   <>
     <Audio
       src={staticFile('video/audio/econcity-score-mastered.mp3')}
+      playbackRate={3600 / DURATION}
       volume={(frame) => {
         if (frame < 36) return (0.72 * frame) / 36;
-        if (frame > 3480) return Math.max(0, (0.72 * (3600 - frame)) / 120);
+        if (frame > DURATION - 120) return Math.max(0, (0.72 * (DURATION - frame)) / 120);
         return 0.72;
       }}
     />
@@ -42,7 +43,7 @@ const Soundtrack = () => (
         <Audio src={staticFile('video/audio/click.wav')} volume={0.2} />
       </Sequence>
     ))}
-    <Sequence from={3280} durationInFrames={64} premountFor={FPS}>
+    <Sequence from={3590} durationInFrames={64} premountFor={FPS}>
       <Audio src={staticFile('video/audio/ding.wav')} volume={0.16} />
     </Sequence>
   </>
@@ -99,7 +100,7 @@ export const EconCityFilm = () => (
         <ImpactScene />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={timing} />
-      <TransitionSeries.Sequence durationInFrames={330} premountFor={FPS} name="13 Finale">
+      <TransitionSeries.Sequence durationInFrames={450} premountFor={FPS} name="13 Finale">
         <FinaleScene />
       </TransitionSeries.Sequence>
     </TransitionSeries>

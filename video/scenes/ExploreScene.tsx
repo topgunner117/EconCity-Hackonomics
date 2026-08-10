@@ -3,7 +3,7 @@ import {CornerLabel, Cursor, GameplayStage, ProductCaption} from '../components'
 
 export const ExploreScene = () => {
   const frame = useCurrentFrame();
-  const changed = frame >= 146;
+  const changed = frame >= 74;
   return (
     <GameplayStage src={changed ? 'video/showcase-explore-midtown.png' : 'video/showcase-explore.png'}>
       <CornerLabel>EXPLORE SIX DISTRICTS</CornerLabel>
@@ -13,17 +13,14 @@ export const ExploreScene = () => {
           : 'Students compare neighborhood evidence before making citywide policy.'}
       </ProductCaption>
       <Cursor
-        start={22}
+        start={18}
         points={[
-          {frame: 0, x: 1588, y: 141},
-          {frame: 12, x: 1742, y: 141},
-          {frame: 22, x: 1742, y: 141},
-          {frame: 72, x: 1500, y: 560},
-          {frame: 116, x: 404, y: 625},
-          {frame: 124, x: 404, y: 625},
-          {frame: 150, x: 604, y: 625},
+          {frame: 0, x: 1460, y: 180},
+          {frame: 14, x: 1568, y: 255},
+          {frame: 24, x: 1568, y: 255},
+          {frame: 180, x: 1568, y: 255},
         ]}
-        clicks={[22, 124]}
+        clicks={[24]}
       />
     </GameplayStage>
   );
