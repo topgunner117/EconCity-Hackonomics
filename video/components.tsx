@@ -179,10 +179,12 @@ export const ProductCaption = ({
   children,
   start = 0,
   width = 1420,
+  placement = 'bottom',
 }: {
   children: ReactNode;
   start?: number;
   width?: number;
+  placement?: 'top' | 'bottom';
 }) => {
   const frame = useCurrentFrame();
   const p = appear(frame, start, 10);
@@ -191,7 +193,8 @@ export const ProductCaption = ({
       style={{
         position: 'absolute',
         left: 54,
-        bottom: 42,
+        top: placement === 'top' ? 112 : undefined,
+        bottom: placement === 'bottom' ? 42 : undefined,
         width,
         padding: '22px 28px 24px',
         background: 'rgba(6,29,42,0.94)',

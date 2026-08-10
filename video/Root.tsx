@@ -34,9 +34,9 @@ export const VideoRoot = () => (
       <Composition id="Scene08-Council" component={CouncilScene} durationInFrames={240} {...sceneProps} />
       <Composition id="Scene09-Consequence" component={ConsequenceScene} durationInFrames={420} {...sceneProps} />
       <Composition id="Scene10-Helper" component={HelperScene} durationInFrames={330} {...sceneProps} />
-      <Composition id="Scene11-Technology" component={TechnologyScene} durationInFrames={300} {...sceneProps} />
-      <Composition id="Scene12-Impact" component={ImpactScene} durationInFrames={300} {...sceneProps} />
-      <Composition id="Scene13-Finale" component={FinaleScene} durationInFrames={276} {...sceneProps} />
+      <Composition id="Scene11-Technology" component={TechnologyScene} durationInFrames={270} {...sceneProps} />
+      <Composition id="Scene12-Impact" component={ImpactScene} durationInFrames={276} {...sceneProps} />
+      <Composition id="Scene13-Finale" component={FinaleScene} durationInFrames={330} {...sceneProps} />
     </Folder>
   </>
 );

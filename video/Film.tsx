@@ -19,8 +19,8 @@ import {TutorialScene} from './scenes/TutorialScene';
 import {FPS, TRANSITION} from './theme';
 
 const timing = linearTiming({durationInFrames: TRANSITION});
-const starts = [142, 344, 636, 898, 1100, 1332, 1774, 2006, 2418, 2740, 3032, 3324];
-const clicks = [388, 490, 1370, 1401, 1419, 1533, 1844, 2472];
+const starts = [142, 344, 636, 898, 1100, 1332, 1774, 2006, 2418, 2740, 3002, 3270];
+const clicks = [388, 490, 1372, 1408, 1518, 1546, 1844, 2460, 2556];
 
 const Soundtrack = () => (
   <>
@@ -42,7 +42,7 @@ const Soundtrack = () => (
         <Audio src={staticFile('video/audio/click.wav')} volume={0.2} />
       </Sequence>
     ))}
-    <Sequence from={3386} durationInFrames={64} premountFor={FPS}>
+    <Sequence from={3280} durationInFrames={64} premountFor={FPS}>
       <Audio src={staticFile('video/audio/ding.wav')} volume={0.16} />
     </Sequence>
   </>
@@ -91,15 +91,15 @@ export const EconCityFilm = () => (
         <HelperScene />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={slide({direction: 'from-right'})} timing={timing} />
-      <TransitionSeries.Sequence durationInFrames={300} premountFor={FPS} name="11 Technology">
+      <TransitionSeries.Sequence durationInFrames={270} premountFor={FPS} name="11 Technology">
         <TechnologyScene />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={timing} />
-      <TransitionSeries.Sequence durationInFrames={300} premountFor={FPS} name="12 Impact">
+      <TransitionSeries.Sequence durationInFrames={276} premountFor={FPS} name="12 Impact">
         <ImpactScene />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={timing} />
-      <TransitionSeries.Sequence durationInFrames={276} premountFor={FPS} name="13 Finale">
+      <TransitionSeries.Sequence durationInFrames={330} premountFor={FPS} name="13 Finale">
         <FinaleScene />
       </TransitionSeries.Sequence>
     </TransitionSeries>

@@ -40,16 +40,16 @@ Choices stay inside the simulation. Years later, a severe storm tests the bridge
 
 ## 1:21 to 1:31
 
-The EconEducation Helper explains outcomes using the student’s real game state. It teaches cost avoidance and opportunity cost without spoiling future results.
+The student asks why rebuilding for future floods protected Riverside during the storm. The EconEducation Helper reads the real game state and explains resilience, cost avoidance, and opportunity cost without spoiling future results.
 
-## 1:31 to 1:41
+## 1:31 to 1:40
 
 The budget engine, district model, decision memory, event system, and secure AI coaching work together. The project uses React, TypeScript, Canvas, Vite, testing, and Vercel Functions.
 
-## 1:41 to 1:51
+## 1:40 to 1:49
 
 EconCity turns a classroom, library, workshop, or home into a public-budget lab where people discuss tradeoffs instead of only reading about them.
 
-## 1:51 to 2:00
+## 1:49 to 2:00
 
-Students do not just study a city budget. They run one, live with the consequence, and understand how economic decisions shape a community.
+EconCity brings all of this into one browser. It teaches scarcity, debt, equity, resilience, public choice, and far more. Students do not just study a city budget. They run one.

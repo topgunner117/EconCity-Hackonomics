@@ -24,26 +24,26 @@ export const DecisionScene = () => {
         <Cursor
           start={20}
           points={[
-            {frame: 0, x: 476, y: 476},
-            {frame: 11, x: 587, y: 476},
-            {frame: 18, x: 587, y: 476},
-            {frame: 31, x: 1250, y: 476},
-            {frame: 42, x: 1362, y: 476},
-            {frame: 49, x: 1362, y: 476},
-            {frame: 67, x: 1556, y: 828},
+            {frame: 0, x: 520, y: 278},
+            {frame: 12, x: 468, y: 278},
+            {frame: 20, x: 468, y: 278},
+            {frame: 36, x: 520, y: 416},
+            {frame: 48, x: 486, y: 416},
+            {frame: 56, x: 486, y: 416},
           ]}
-          clicks={[18, 49, 67]}
+          clicks={[20, 56]}
         />
       ) : phase === 'policy' ? (
         <Cursor
           start={166}
           points={[
-            {frame: 0, x: 625, y: 573},
-            {frame: 14, x: 1384, y: 573},
-            {frame: 28, x: 1384, y: 795},
-            {frame: 35, x: 1384, y: 795},
+            {frame: 0, x: 1240, y: 340},
+            {frame: 14, x: 1570, y: 340},
+            {frame: 20, x: 1570, y: 340},
+            {frame: 39, x: 1730, y: 936},
+            {frame: 48, x: 1730, y: 936},
           ]}
-          clicks={[35]}
+          clicks={[20, 48]}
         />
       ) : null}
     </GameplayStage>
