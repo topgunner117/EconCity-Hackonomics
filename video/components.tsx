@@ -137,7 +137,7 @@ export const Reveal = ({
   style?: CSSProperties;
 }) => {
   const frame = useCurrentFrame();
-  const p = appear(frame, start, 24);
+  const p = appear(frame, start, 12);
   return (
     <div
       style={{
@@ -150,6 +150,87 @@ export const Reveal = ({
     </div>
   );
 };
+
+export const GameplayStage = ({
+  src,
+  shade = 0,
+  children,
+}: {
+  src: string;
+  shade?: number;
+  children?: ReactNode;
+}) => (
+  <AbsoluteFill style={{background: colors.ink, fontFamily: fonts.ui}}>
+    <Img
+      src={staticFile(src)}
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+        imageRendering: 'auto',
+      }}
+    />
+    {shade > 0 ? <AbsoluteFill style={{background: `rgba(6,29,42,${shade})`}} /> : null}
+    {children}
+  </AbsoluteFill>
+);
+
+export const ProductCaption = ({
+  children,
+  start = 0,
+  width = 1420,
+}: {
+  children: ReactNode;
+  start?: number;
+  width?: number;
+}) => {
+  const frame = useCurrentFrame();
+  const p = appear(frame, start, 10);
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 54,
+        bottom: 42,
+        width,
+        padding: '22px 28px 24px',
+        background: 'rgba(6,29,42,0.94)',
+        color: colors.white,
+        borderLeft: `9px solid ${colors.gold}`,
+        boxShadow: '0 18px 60px rgba(6,29,42,0.34)',
+        fontSize: 36,
+        fontWeight: 700,
+        lineHeight: 1.18,
+        opacity: p,
+        transform: `translateY(${(1 - p) * 26}px)`,
+        zIndex: 12,
+        fontFamily: fonts.ui,
+      }}
+    >
+      {children}
+    </div>
+  );
+};
+
+export const CornerLabel = ({children}: {children: ReactNode}) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: 54,
+      top: 40,
+      padding: '13px 18px',
+      background: colors.gold,
+      color: colors.ink,
+      fontFamily: fonts.pixel,
+      fontSize: 15,
+      lineHeight: 1.3,
+      boxShadow: `7px 7px 0 ${colors.ink}`,
+      zIndex: 12,
+    }}
+  >
+    {children}
+  </div>
+);
 
 export const BrowserFrame = ({
   src,

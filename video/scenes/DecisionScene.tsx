@@ -1,72 +1,51 @@
 import {useCurrentFrame} from 'remotion';
-import {BrowserFrame, Cursor, FilmFrame, Grain, Kicker, Pill, Reveal} from '../components';
-import {appear, colors} from '../theme';
+import {CornerLabel, Cursor, GameplayStage, ProductCaption} from '../components';
 
 export const DecisionScene = () => {
   const frame = useCurrentFrame();
+  const phase = frame < 150 ? 'budget' : frame < 300 ? 'policy' : 'committed';
   const src =
-    frame < 220
+    phase === 'budget'
       ? 'video/showcase-budget.png'
-      : frame < 410
+      : phase === 'policy'
         ? 'video/showcase-policy.png'
         : 'video/showcase-committed.png';
   return (
-    <FilmFrame tone="light">
-      <div style={{position: 'absolute', left: 94, top: 70}}>
-        <Kicker dark>Real gameplay</Kicker>
-      </div>
-      <Reveal start={12} style={{position: 'absolute', left: 94, top: 112}}>
-        <h1 style={{fontSize: 72, lineHeight: 1, letterSpacing: -2, margin: 0}}>
-          Balance the budget. Then choose.
-        </h1>
-      </Reveal>
-      <div style={{position: 'absolute', right: 94, top: 88, display: 'flex', gap: 12, opacity: appear(frame, 35, 20)}}>
-        <Pill>Budget first</Pill>
-        <Pill tone="blue">No forecast spoilers</Pill>
-      </div>
-      <div
-        style={{
-          position: 'absolute',
-          left: 76,
-          right: 76,
-          top: 210,
-          bottom: 70,
-          opacity: appear(frame, 30, 24),
-        }}
-      >
-        <BrowserFrame src={src} />
-      </div>
-      {frame < 410 ? (
+    <GameplayStage src={src}>
+      <CornerLabel>{phase === 'budget' ? 'BALANCE' : phase === 'policy' ? 'CHOOSE' : 'COMMIT'}</CornerLabel>
+      <ProductCaption start={2} width={1540}>
+        {phase === 'budget'
+          ? 'Students balance the budget of a real city while scarcity forces visible tradeoffs.'
+          : phase === 'policy'
+            ? 'They compare policy evidence without seeing a forecast of the result.'
+            : 'The city records the choice, reveals immediate effects, and carries it into future years.'}
+      </ProductCaption>
+      {phase === 'budget' ? (
         <Cursor
-          start={70}
+          start={20}
           points={[
-            {frame: 0, x: 435, y: 506},
-            {frame: 66, x: 540, y: 506},
-            {frame: 130, x: 1245, y: 500},
-            {frame: 205, x: 1545, y: 820},
-            {frame: 315, x: 1545, y: 820},
+            {frame: 0, x: 476, y: 476},
+            {frame: 11, x: 587, y: 476},
+            {frame: 18, x: 587, y: 476},
+            {frame: 31, x: 1250, y: 476},
+            {frame: 42, x: 1362, y: 476},
+            {frame: 49, x: 1362, y: 476},
+            {frame: 67, x: 1556, y: 828},
           ]}
-          clicks={[66, 205, 315]}
+          clicks={[18, 49, 67]}
+        />
+      ) : phase === 'policy' ? (
+        <Cursor
+          start={166}
+          points={[
+            {frame: 0, x: 625, y: 573},
+            {frame: 14, x: 1384, y: 573},
+            {frame: 28, x: 1384, y: 795},
+            {frame: 35, x: 1384, y: 795},
+          ]}
+          clicks={[35]}
         />
       ) : null}
-      {frame >= 410 ? (
-        <div
-          style={{
-            position: 'absolute',
-            left: 118,
-            bottom: 94,
-            padding: '20px 30px',
-            background: colors.mint,
-            color: colors.ink,
-            fontSize: 30,
-            fontWeight: 700,
-            opacity: appear(frame, 414, 20),
-          }}
-        >
-          Decision recorded. Immediate effects revealed.
-        </div>
-      ) : null}
-      <Grain />
-    </FilmFrame>
+    </GameplayStage>
   );
 };

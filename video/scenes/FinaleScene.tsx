@@ -4,58 +4,29 @@ import {appear, colors, fonts} from '../theme';
 
 export const FinaleScene = () => {
   const frame = useCurrentFrame();
-  const shade = interpolate(frame, [0, 90], [0.52, 0.76], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const push = interpolate(frame, [0, 276], [1.02, 1.13], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return (
     <AbsoluteFill style={{background: colors.ink, color: colors.white, fontFamily: fonts.ui}}>
-      <PixelSkyline />
-      <AbsoluteFill style={{background: `rgba(6,29,42,${shade})`}} />
-      <div style={{position: 'absolute', left: 94, top: 78, opacity: appear(frame, 8, 22)}}>
-        <Brand />
-      </div>
-      <div style={{position: 'absolute', left: 94, right: 94, top: 272, textAlign: 'center'}}>
-        <Reveal start={24} distance={60}>
-          <h1 style={{fontSize: 104, lineHeight: 0.98, letterSpacing: -4, margin: 0}}>
-            Every budget teaches.
-            <br />
-            Every city remembers.
+      <AbsoluteFill style={{transform: `scale(${push})`}}><PixelSkyline /></AbsoluteFill>
+      <AbsoluteFill style={{background: 'rgba(6,29,42,.72)'}} />
+      <div style={{position: 'absolute', left: 84, top: 66, opacity: appear(frame, 2, 9)}}><Brand /></div>
+      <div style={{position: 'absolute', left: 90, right: 90, top: 248, textAlign: 'center'}}>
+        <Reveal start={5} distance={38}>
+          <h1 style={{fontSize: 96, lineHeight: .98, letterSpacing: -4, margin: 0}}>
+            Students do not just study a city budget. They run one.
           </h1>
         </Reveal>
-        <Reveal start={98}>
-          <div style={{fontSize: 39, color: 'rgba(255,254,250,0.78)', marginTop: 34}}>
-            Play the city. Learn the system.
+        <Reveal start={34}>
+          <div style={{fontSize: 39, color: 'rgba(255,254,250,.84)', marginTop: 34}}>
+            Explore the city, make the tradeoff, and discover what the choice changes.
           </div>
         </Reveal>
-        <Reveal start={162}>
-          <div
-            style={{
-              display: 'inline-block',
-              marginTop: 54,
-              padding: '23px 34px',
-              background: colors.gold,
-              color: colors.ink,
-              fontFamily: fonts.pixel,
-              fontSize: 19,
-              boxShadow: `10px 10px 0 ${colors.ocean}`,
-            }}
-          >
+        <Reveal start={66}>
+          <div style={{display: 'inline-block', marginTop: 46, padding: '22px 31px', background: colors.gold, color: colors.ink, fontFamily: fonts.pixel, fontSize: 18, boxShadow: `9px 9px 0 ${colors.ocean}`}}>
             ECON-CITY-HACKONOMICS.VERCEL.APP
           </div>
         </Reveal>
       </div>
-      <div
-        style={{
-          position: 'absolute',
-          left: 94,
-          right: 94,
-          bottom: 70,
-          height: 5,
-          background: `linear-gradient(90deg, ${colors.gold}, ${colors.mint}, ${colors.blue})`,
-          opacity: appear(frame, 215, 22),
-        }}
-      />
       <Grain />
     </AbsoluteFill>
   );

@@ -4,7 +4,7 @@ export const FPS = 30;
 export const WIDTH = 1920;
 export const HEIGHT = 1080;
 export const DURATION = 3600;
-export const TRANSITION = 18;
+export const TRANSITION = 8;
 
 export const colors = {
   ink: '#061d2a',
