@@ -29,6 +29,24 @@ The showcase includes:
 
 For the cleanest recording, use a 1920 by 1080 browser window, enter fullscreen, and move through the chapters at the pace that matches your recording.
 
+## Two-minute Remotion film
+
+The repository includes an editable 120-second Hackonomics submission film at 1920 by 1080 and 30 frames per second. It combines cinematic motion design, captured gameplay, connected simulation outcomes, adaptive teaching, the EconEducation Helper, and community use cases.
+
+Open the film in Remotion Studio:
+
+```bash
+pnpm video:studio
+```
+
+Render the final MP4:
+
+```bash
+pnpm video:render
+```
+
+The finished file is written to `video/out/econcity-hackonomics-demo.mp4`. Each scene is also registered separately in Remotion Studio for timing and visual edits.
+
 ## Why EconCity matters
 
 Most financial-literacy tools explain concepts before learners have a reason to care. EconCity reverses that sequence. Players first experience scarcity, opportunity cost, public debt, externalities, incentives, inflation, and time lags through a decision. The explanation arrives after the consequence becomes visible.
@@ -173,6 +191,8 @@ src/game/events.ts                  Connected unexpected events
 server/helperPrompt.ts              Safe game-mechanics knowledge
 server/econHelper.ts                DeepSeek request validation
 api/econ-helper.ts                  Production server function
+video/Film.tsx                      Two-minute submission film timeline
+video/scenes                        Individually editable Remotion scenes
 ```
 
 ## Hackonomics judging alignment
