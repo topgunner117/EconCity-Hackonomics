@@ -1,5 +1,5 @@
 # EconCity
-Made by yuvan bharath :)
+# Made by yuvan bharath :)
 EconCity is a living community budget simulator created for Hackonomics 2027. Players lead a side-view pixel city through eight connected years of budgets, policy choices, outside events, and delayed economic consequences.
 
 The game teaches financial literacy by asking players to investigate evidence, make decisions without forecasted scores, and learn from what the city reveals afterward.
