@@ -4,55 +4,6 @@ EconCity is a living community budget simulator created for Hackonomics 2027. Pl
 
 The game teaches financial literacy by asking players to investigate evidence, make decisions without forecasted scores, and learn from what the city reveals afterward.
 
-## Judge showcase
-
-EconCity includes a purpose-built playable presentation mode for a silent or narrated screen recording.
-
-Open the showcase locally:
-
-```text
-http://localhost:5173/?showcase=1
-```
-
-The showcase includes:
-
-- Seven manually controlled, interactive feature chapters
-- Scroll, arrow-key, restart, fullscreen, and direct chapter controls
-- Clickable districts that change the live pixel-art city
-- Understanding modes that change language and economic vocabulary
-- Adjustable department budgets and selectable bridge policies
-- A commit-and-reveal decision flow with immediate effects
-- A storm event whose outcome changes based on the earlier policy
-- A live, game-aware EconEducation Helper
-- Five civic quests with visible completion progress
-- A final technology, achievement, and judging-criteria frame
-
-For the cleanest recording, use a 1920 by 1080 browser window, enter fullscreen, and move through the chapters at the pace that matches your recording.
-
-## Two-minute Remotion film
-
-The repository includes an editable 120-second Hackonomics submission film at 1920 by 1080 and 30 frames per second. It combines cinematic motion design, captured gameplay, connected simulation outcomes, adaptive teaching, the EconEducation Helper, and community use cases.
-
-Open the film in Remotion Studio:
-
-```bash
-pnpm video:studio
-```
-
-Render the final MP4:
-
-```bash
-pnpm video:render
-```
-
-The finished file is written to `video/out/econcity-hackonomics-demo.mp4`. Each scene is also registered separately in Remotion Studio for timing and visual edits.
-
-## Why EconCity matters
-
-Most financial-literacy tools explain concepts before learners have a reason to care. EconCity reverses that sequence. Players first experience scarcity, opportunity cost, public debt, externalities, incentives, inflation, and time lags through a decision. The explanation arrives after the consequence becomes visible.
-
-The simulation does not provide optimal answers or forecast arrows. Players must weigh evidence, affected groups, uncertainty, short-term pressure, and long-term resilience.
-
 ## Features
 
 ### Living side-view pixel city
@@ -210,3 +161,5 @@ video/scenes                        Individually editable Remotion scenes
 - Helper requests are length-limited and sanitized.
 - The helper receives no hidden simulation formulas or exact unrevealed outcomes.
 - Reduced-motion behavior and keyboard interaction are supported.
+
+  Thank you for your time!
